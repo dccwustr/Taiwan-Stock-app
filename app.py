@@ -95,7 +95,7 @@ from plotly.subplots import make_subplots
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 # Streamlit Cloud 拉新程式碼時不會重啟 Python：舊模組還留在 sys.modules，
 # 新程式就會 ImportError（波段 App 2026-11-03 實際發生）。原始檔變了就丟掉舊模組重新載入。
-_LOCAL_MODULES = ("widget", "trade_check", "dip_watch", "flow_core", "flow_race", "master_lenses")
+_LOCAL_MODULES = ("widget", "trade_check", "dip_watch", "flow_core", "flow_race", "master_lenses", "tw_official")
 
 
 def _refresh_local_modules():
@@ -161,6 +161,7 @@ try:
         calc_support_resistance,
     )
     from dip_watch import market_drop
+    import tw_official as _off
 except Exception as _widget_err:
     import traceback as _tb
     st.error(f"⚠️ 模組載入失敗 [{type(_widget_err).__name__}]: {_widget_err}")
@@ -1750,6 +1751,60 @@ def _build_lens_row(p: dict) -> str:
     yrs = L.get("years", [])
     note = f'<span style="color:#555;font-size:10px">　年報 {len(yrs)} 年</span>' if yrs else ""
     return f'<div class="fund-row">{"".join(tags)}{note}</div>'
+
+
+# ── 官方資料：證交所 / 櫃買處置・注意・除權息 + 本益比同業比較 + 流動性 + 持股連動 ──────────
+# data/official_flags.json 由本機早安精選排程每天產生（tw_official.py）；只顯示，不改分數。
+@st.cache_data(ttl=1800, show_spinner=False)
+def _official_flags() -> dict:
+    return _off.load_flags(local_path=os.path.join("data", "official_flags.json"))
+
+
+def _holding_names() -> dict:
+    return {h["ticker"]: h.get("name", h["ticker"]) for h in globals().get("holdings_info", [])
+            if not h.get("error") and h.get("shares", 0) > 0}
+
+
+def _build_official_row(p: dict, prices: dict, pos_cost: float = 0) -> str:
+    try:
+        fl = _official_flags()
+        t = p["ticker"]
+        tags = []
+        cls = {"bad": "fund-tag-warn", "warn": "fund-tag-warn", "info": "fund-tag-neutral"}
+        f = _off.flags_for(t, fl)
+        for tone, txt in _off.flag_badges(f):
+            tags.append(f'<span class="{cls[tone]}">{txt}</span>')
+        v = _off.valuation_view(t, TECH_UNIVERSE.get(t, {}).get("sector", ""), fl, TECH_UNIVERSE)
+        if v.get("pe"):
+            vc = {"good": "fund-tag", "warn": "fund-tag-warn"}.get(v["tone"], "fund-tag-neutral")
+            med = (f"・{v.get('group') or '同類股'}中位數 {v['sector_med']:.0f}x" if v.get("sector_med")
+                   else f"・全市場中位數 {v['market_med']:.0f}x" if v.get("market_med") else "")
+            tags.append(f'<span class="{vc}">📊 本益比 {v["pe"]:.1f}x{med}（{v["label"]}）</span>')
+        elif v:
+            tags.append(f'<span class="fund-tag-warn">📊 {v["label"]}</span>')
+        if v.get("dy"):
+            tags.append(f'<span class="fund-tag-neutral">殖利率 {v["dy"]:.2f}%</span>')
+        df = prices.get(t)
+        L = _off.liquidity_view(df, pos_cost) if df is not None else {}
+        if L:
+            lc = "fund-tag-warn" if L["warn"] else "fund-tag-neutral"
+            _pp = L.get("participation_pct") or 0
+            share = ("" if not _pp else "・部位占不到 0.01%" if _pp < 0.01 else f"・部位占 {_pp:.2f}%")
+            tags.append(f'<span class="{lc}">💧 日均成交 {_off._yi(L["adtv"])}（{L["grade"]}）{share}</span>')
+        hold = {k: n for k, n in _holding_names().items() if k != t}
+        co = _off.comove_with(t, hold, prices) if hold else []
+        if co:
+            tags.append(f'<span class="fund-tag-warn">🔗 和持股 {co[0][0]} 連動 {co[0][1]:.2f}</span>')
+        b = _off.beta_vs(df, taiex_close) if df is not None and taiex_close is not None else None
+        if b is not None:
+            tags.append(f'<span class="fund-tag-neutral">β {b:.2f}</span>')
+        if not tags:
+            return ""
+        notes = _off.flag_notes(f)
+        note = (f'<div style="font-size:11px;color:#ffb74d;margin-top:3px">{"；".join(notes)}</div>' if notes else "")
+        return f'<div class="fund-row">{"".join(tags)}</div>{note}'
+    except Exception:
+        return ""
 
 
 def _render_lens_detail(ticker: str):
@@ -3541,6 +3596,7 @@ def render_category_cards(picks, prices, show_chart):
             f'<div class="info-row">{info_html}</div>'
             + _build_fund_row(p)
             + _build_lens_row(p)
+            + _build_official_row(p, prices, _pos["cost"] if _pos else 0)
             + _build_kbar_fi_row(p)
             + _build_flow_panel(_cat_flow, is_open)
             + _build_signal_badge(p)
@@ -3884,6 +3940,35 @@ if st.session_state.view_mode == "holdings":
         render_holdings_live(holdings_info, prices, total_cost)
     elif holdings_info:
         st.info("💡 點選下方「＋ 新增 / 編輯持股」輸入買進均價和股數，即可看到完整損益總覽")
+
+    # ── 官方提醒：持股遇到處置 / 注意 / 即將除權息（證交所・櫃買公開資料）─────
+    try:
+        _ofl = _official_flags()
+        _orows = []
+        for _h in holdings_info:
+            if _h.get("error"):
+                continue
+            _f = _off.flags_for(_h["ticker"], _ofl)
+            _bd = _off.flag_badges(_f)
+            if not _bd:
+                continue
+            _txt = "　".join(x[1] for x in _bd)
+            _e = _f.get("exdiv")
+            if _e and _e.get("cash") and _h.get("shares", 0) > 0:
+                _txt += f"　→ 你的 {_h['shares']:,} 股約領 NT${_e['cash'] * _h['shares']:,.0f}（扣稅費前）"
+            _orows.append(f'<div style="margin:3px 0"><b>{_h["ticker"].split(".")[0]} {_h["name"]}</b>　{_txt}</div>')
+        if _orows:
+            _notes = sorted({n for _h in holdings_info if not _h.get("error")
+                             for n in _off.flag_notes(_off.flags_for(_h["ticker"], _ofl))})
+            st.markdown(
+                '<div style="background:#1a1408;border:1px solid #ffb74d55;border-radius:8px;padding:10px 14px;'
+                'margin:8px 0;font-size:13px;color:#ffe0b2">'
+                '<div style="font-weight:700;color:#ffb74d;margin-bottom:4px">📋 官方提醒（證交所・櫃買中心）</div>'
+                + "".join(_orows)
+                + (f'<div style="font-size:11.5px;color:#bfa27a;margin-top:6px">{"；".join(_notes)}</div>' if _notes else "")
+                + '</div>', unsafe_allow_html=True)
+    except Exception:
+        pass
 
     # ── 持股風險健檢：集中度 / 隱藏連動 / 再平衡 / 大盤 −20% 壓力測試 ────────
     _risk_pos = [
@@ -4438,6 +4523,7 @@ def render_stock_cards(picks, prices, show_chart):
             f'<div class="info-row">{info_html}</div>'
             + _build_fund_row(p)
             + _build_lens_row(p)
+            + _build_official_row(p, prices, _pos["cost"] if _pos else 0)
             + _build_kbar_fi_row(p)
             + _build_flow_panel(_pick_flow, is_open)
             + _build_signal_badge(p, show_rr=False)

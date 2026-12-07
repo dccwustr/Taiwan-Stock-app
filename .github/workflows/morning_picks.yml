@@ -47,6 +47,11 @@ jobs:
         run: python morning_picks.py --output data/morning_picks.json
         timeout-minutes: 5
 
+      - name: Official flags (處置・注意・除權息・本益比)
+        if: steps.guard.outputs.skip != 'true'
+        run: python tw_official.py --output data/official_flags.json || echo "::warning::tw_official.py failed or partial (see log)"
+        timeout-minutes: 3
+
       - name: Commit and push
         if: steps.guard.outputs.skip != 'true'
         run: |
@@ -54,6 +59,7 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add data/morning_picks.json data/pick_log.csv
           if [ -f data/dip_log.csv ]; then git add data/dip_log.csv; fi
+          if [ -f data/official_flags.json ]; then git add data/official_flags.json; fi
           git diff --staged --quiet || git commit -m "chore: morning picks $(TZ=Asia/Taipei date +%Y-%m-%d)"
           git pull --rebase -q
           git push

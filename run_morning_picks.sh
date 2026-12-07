@@ -65,6 +65,13 @@ for attempt in 1 2; do
   log "data problems ($PROBLEMS), retry in 90s"
   sleep 90
 done
+# 證交所 / 櫃買官方提醒（處置・注意・除權息・本益比）→ data/official_flags.json
+# 失敗不擋早安精選發布，但一定留 log + 通知（不可默默失敗）
+if [ -f tw_official.py ]; then
+  "$PY" tw_official.py --output data/official_flags.json; RC=$?
+  if [ $RC = 2 ]; then log "WARN: official flags 全部失敗，沿用舊檔"; notify "官方提醒資料抓取失敗，App 會沿用舊資料"
+  elif [ $RC != 0 ]; then log "WARN: official flags 部分來源失敗（見上方）"; fi
+fi
 if [ $DRY = 1 ]; then
   log "dry-run ok: $("$PY" -c "import json;d=json.load(open('data/morning_picks.json'));print(d['generated_at'],[p['ticker'] for p in d['top_picks'][:3]])")"
   git reset -q --hard origin/main
@@ -73,6 +80,7 @@ fi
 
 git add data/morning_picks.json data/pick_log.csv
 [ -f data/dip_log.csv ] && git add data/dip_log.csv
+[ -f data/official_flags.json ] && git add data/official_flags.json
 if ! git diff --staged --quiet; then
   git -c core.hooksPath=/dev/null -c user.name="台股早安精選 Bot" -c user.email="bot@users.noreply.github.com" \
       commit -q -m "chore: morning picks $(TZ=Asia/Taipei date +%F)" || fail "git commit 失敗"

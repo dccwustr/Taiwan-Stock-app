@@ -18,7 +18,7 @@ import os  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 # Streamlit Cloud 拉新程式碼時不會重啟 Python：舊模組還留在 sys.modules，
 # 新程式就會 ImportError（波段 App 2026-11-03 實際發生）。原始檔變了就丟掉舊模組重新載入。
-_LOCAL_MODULES = ("flow_core", "flow_race", "dip_watch", "trade_check")
+_LOCAL_MODULES = ("flow_core", "flow_race", "dip_watch", "trade_check", "tw_official")
 
 
 def _refresh_local_modules():
@@ -45,6 +45,7 @@ import flow_core as fc  # noqa: E402
 import flow_race  # noqa: E402
 from dip_watch import market_drop  # noqa: E402
 from trade_check import simulate_odds, history_same_distance, render_html, fmt_shares, DEFAULT_BUDGET  # noqa: E402
+import tw_official as off  # noqa: E402
 
 _stamp_local_modules()
 
@@ -148,6 +149,30 @@ def load_lenses() -> dict:
         return {}
 
 
+@st.cache_data(ttl=1800, show_spinner=False)
+def load_official() -> dict:
+    """證交所 / 櫃買：處置、注意、除權息、本益比（本機早安精選排程每天產生 data/official_flags.json）"""
+    return off.load_flags(local_path=str(Path(__file__).resolve().parent.parent / "data" / "official_flags.json"))
+
+
+def official_label(code: str, flags: dict) -> str:
+    f = off.flags_for(code, flags)
+    out = []
+    if f.get("disposal"):
+        out.append("⛔處置" if f["disposal"].get("active") else "⛔將處置")
+    if f.get("attention"):
+        out.append("⚠️注意")
+    e = f.get("exdiv")
+    if e and e["days_to"] <= 14:
+        out.append(f"💰除{e['kind']}{e['date'][5:].replace('-', '/')}")
+    return " ".join(out)
+
+
+def official_pe(code: str, flags: dict):
+    v = (flags or {}).get("stocks", {}).get(code, {}).get("val", {})
+    return v.get("pe") if v.get("pe") and v["pe"] > 0 else None
+
+
 def lens_label(code: str, lenses: dict) -> str:
     L = lenses.get(f"{code}.TW", {})
     b = L.get("buffett", {}).get("score")
@@ -238,6 +263,9 @@ def rotation_heatmap(snap, sel_idx, sectors, bucket, height):
 def stock_table(rows: pd.DataFrame, hist: dict = None, lenses: dict = None) -> pd.DataFrame:
     t = rows.copy()
     t["大師鏡頭"] = [lens_label(c, lenses or {}) for c in t["code"]]
+    _ofl = load_official()
+    t["官方提醒"] = [official_label(c, _ofl) for c in t["code"]]
+    t["本益比"] = [official_pe(c, _ofl) for c in t["code"]]
     if hist is not None:
         prev, prev_rank = hist.get("prev", {}), hist.get("prev_rank", {})
         t["本輪變化(億)"] = [(n - prev[c]) / 100 if c in prev else None for c, n in zip(t["code"], t["net"])]
@@ -248,10 +276,10 @@ def stock_table(rows: pd.DataFrame, hist: dict = None, lenses: dict = None) -> p
     # 單檔資金上限（資本 30%）可買多少；實際股數以卡片的風險法（依止損距離）為準
     t["單檔上限可買"] = t["price"].apply(lambda p: "—" if not p else fmt_shares(int(DEFAULT_BUDGET // (p * 1.001425))))
     t["股票"] = t["code"] + " " + t["name"]
-    cols = ["股票", "ind", "price", "chg", "淨額(億)", "流入(億)", "流出(億)", "單檔上限可買", "大師鏡頭"]
+    cols = ["股票", "ind", "price", "chg", "淨額(億)", "流入(億)", "流出(億)", "官方提醒", "本益比", "單檔上限可買", "大師鏡頭"]
     if hist is not None:
         cols = ["排名", "股票", "ind", "price", "chg", "淨額(億)", "本輪變化(億)", "流入(億)", "流出(億)",
-                "單檔上限可買", "大師鏡頭"]
+                "官方提醒", "本益比", "單檔上限可買", "大師鏡頭"]
     return t[cols].rename(
         columns={"ind": "產業", "price": "股價", "chg": "漲跌%"})
 
@@ -311,6 +339,8 @@ TABLE_CFG = {
     "流入(億)": st.column_config.NumberColumn(format="%.2f"),
     "流出(億)": st.column_config.NumberColumn(format="%.2f"),
     "本輪變化(億)": st.column_config.NumberColumn(format="%+.2f"),
+    "本益比": st.column_config.NumberColumn(format="%.1f", help="證交所 / 櫃買公布的本益比（前一交易日）；空白 = 虧損或無資料"),
+    "官方提醒": st.column_config.TextColumn(help="⛔處置：人工撮合、10 張以上要先付全額款｜⚠️注意股｜💰14 天內除權息"),
 }
 
 
