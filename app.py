@@ -229,7 +229,7 @@ st.markdown("""
     background: #1e2740; color: #7eb3ff;
     border-radius: 6px; padding: 2px 8px; font-size: 12px;
   }
-  .chip { border-radius: 5px; padding: 2px 7px; font-size: 11px; font-weight: 700; }
+  .chip { border-radius: 5px; padding: 2px 7px; font-size:12px; font-weight: 700; }
   .nv  { background:#76b900; color:#000; }
   .amd { background:#c0392b; color:#fff; }
   .apl { background:#555; color:#fff; }
@@ -239,7 +239,7 @@ st.markdown("""
   /* Prices row */
   .price-row { display: flex; gap: 16px; align-items: baseline; margin: 10px 0; flex-wrap: wrap; }
   .price-now { font-size: 20px; font-weight: 700; color: #e0e0e0; }
-  .arrow { font-size: 18px; color: #555; }
+  .arrow { font-size: 18px; color:#94a3b8; }
   .price-target { font-size: 20px; font-weight: 700; color: #ef5350; }
   .pct-badge {
     background: #ef535022; color: #ef5350;
@@ -291,13 +291,13 @@ st.markdown("""
   .conf-bar  { border-radius: 4px; height: 6px; }
 
   /* Signal type badge (訊號引擎) */
-  .sig-tag { border-radius: 5px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
+  .sig-tag { border-radius: 5px; padding: 2px 8px; font-size:12px; font-weight: 700; }
   .sig-breakout  { background:#1a2d00; color:#aeea00; border:1px solid #aeea0055; }
   .sig-pullback  { background:#001a3a; color:#64b5f6; border:1px solid #64b5f655; }
   .sig-momentum  { background:#2a0a1a; color:#f48fb1; border:1px solid #f48fb155; }
   .sig-trend     { background:#003a1a; color:#69f0ae; border:1px solid #69f0ae55; }
   .sig-reversal  { background:#1a0a2a; color:#ce93d8; border:1px solid #ce93d855; }
-  .sig-watching  { background:#1a1a1a; color:#555;    border:1px solid #33333355; }
+  .sig-watching  { background:#1a1a1a; color:#94a3b8;    border:1px solid #33333355; }
 
   /* Trade plan row */
   .trade-plan {
@@ -307,7 +307,7 @@ st.markdown("""
     font-size: 12px; color: #888;
   }
   .tp-item { display: flex; flex-direction: column; gap: 2px; }
-  .tp-label { font-size: 10px; color: #444; }
+  .tp-label { font-size:11px; color:#94a3b8; }
   .tp-val   { font-size: 13px; font-weight: 700; color: #c0d4ff; }
 
   /* Sidebar holdings */
@@ -327,15 +327,15 @@ st.markdown("""
   }
   .live-big      { font-size: 28px; font-weight: 800; }
   .live-chg-in   { font-size: 16px; font-weight: 700; }
-  .live-vol      { font-size: 12px; color: #555; margin-left: auto; }
+  .live-vol      { font-size: 12px; color:#94a3b8; margin-left: auto; }
   .live-badge {
-    font-size: 10px; font-weight: 700; padding: 2px 7px;
+    font-size:11px; font-weight: 700; padding: 2px 7px;
     border-radius: 4px; background: #ef535022; color: #ef5350;
     animation: pulse 2s infinite;
   }
   .closed-badge {
-    font-size: 10px; padding: 2px 7px;
-    border-radius: 4px; background: #22222255; color: #555;
+    font-size:11px; padding: 2px 7px;
+    border-radius: 4px; background: #22222255; color:#94a3b8;
   }
   .limit-up   { background:#ef5350; color:#fff; border-radius:4px; padding:2px 8px; font-size:12px; font-weight:700; }
   .limit-near { background:#e65100; color:#fff; border-radius:4px; padding:2px 8px; font-size:12px; font-weight:700; }
@@ -374,7 +374,7 @@ st.markdown("""
   div[data-testid="stHorizontalBlock"]:has(.refresh-sentinel) button {
     background: transparent !important;
     border: 1px solid #2a2a2a !important;
-    color: #555 !important;
+    color:#94a3b8 !important;
     font-size: 1rem !important;
     padding: 0.1rem 0.3rem !important;
     min-height: 1.8rem !important;
@@ -402,7 +402,7 @@ st.markdown("""
     margin-bottom: 8px; font-size: 13px;
   }
   .advice-label {
-    color: #666; white-space: nowrap; min-width: 56px;
+    color:#94a3b8; white-space: nowrap; min-width: 56px;
   }
   .advice-val { color: #e0e0e0; font-weight: 600; }
   .advice-note { color: #aaa; font-size: 12px; margin-top: 2px; }
@@ -417,7 +417,7 @@ st.markdown("""
   .rsi-bar-fill { border-radius: 4px; height: 8px; }
   .rsi-zones {
     display: flex; justify-content: space-between;
-    font-size: 10px; color: #444; margin-top: 2px;
+    font-size:11px; color:#94a3b8; margin-top: 2px;
   }
   .entry-signal {
     font-size: 13px; font-weight: 700; padding: 6px 10px;
@@ -429,7 +429,7 @@ st.markdown("""
     padding: 5px 0 5px 10px; border-left: 2px solid #1a56db;
     font-size: 13px; color: #bbb; margin-bottom: 6px; line-height: 1.4;
   }
-  .news-time { color: #555; font-size: 11px; margin-right: 6px; }
+  .news-time { color:#94a3b8; font-size:12px; margin-right: 6px; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -1624,7 +1624,7 @@ with sidebar_content:
         st.markdown(
             f'<div style="background:#0d1117;border:1px solid #252d45;border-radius:8px;'
             f'padding:10px 14px;margin-bottom:8px">'
-            f'<div style="font-size:11px;color:#555;margin-bottom:4px">'
+            f'<div style="font-size:12px;color:#94a3b8;margin-bottom:4px">'
             f'💼 持股總覽　成本 NT${total_cost:,.0f}</div>'
             f'<div style="font-size:16px;font-weight:700;color:{pnl_col};margin-bottom:2px">'
             f'{pnl_arrow} {abs(total_pct):.2f}%　NT${total_pnl:+,.0f}</div>'
@@ -1644,7 +1644,7 @@ with sidebar_content:
                 f'<span style="color:#aaa;font-size:13px">#{i}　'
                 f'<b style="color:#e0e0e0">{p["ticker"].replace(".TW","")} {p["name"]}</b>'
                 f'　<span style="color:{chg_col}">{p["mom1d"]:+.1f}%</span>'
-                f'　<span style="color:#555;font-size:11px">信心 {p["score"]}</span></span></div>',
+                f'　<span style="color:#94a3b8;font-size:12px">信心 {p["score"]}</span></span></div>',
                 unsafe_allow_html=True
             )
 
@@ -1703,7 +1703,7 @@ def _build_fund_row(p: dict) -> str:
 
     if not tags:
         if p.get("yf_error") and not p.get("fund_labels"):
-            return '<div class="fund-row"><span style="color:#555;font-size:11px">基本面資料暫無（Yahoo Finance 連線不穩）</span></div>'
+            return '<div class="fund-row"><span style="color:#94a3b8;font-size:12px">基本面資料暫無（Yahoo Finance 連線不穩）</span></div>'
         return ""
     inner = "".join(tags)
     return f'<div class="fund-row">{inner}</div>'
@@ -1749,7 +1749,7 @@ def _build_lens_row(p: dict) -> str:
     if not tags:
         return ""
     yrs = L.get("years", [])
-    note = f'<span style="color:#555;font-size:10px">　年報 {len(yrs)} 年</span>' if yrs else ""
+    note = f'<span style="color:#94a3b8;font-size:11px">　年報 {len(yrs)} 年</span>' if yrs else ""
     return f'<div class="fund-row">{"".join(tags)}{note}</div>'
 
 
@@ -1765,15 +1765,37 @@ def _holding_names() -> dict:
             if not h.get("error") and h.get("shares", 0) > 0}
 
 
+_ALERT_STYLE = {
+    "bad":  "background:#3a1414;color:#ff8a80;border:1px solid #ff8a8066",
+    "warn": "background:#33270c;color:#ffd166;border:1px solid #ffd16666",
+    "info": "background:#0f2a3d;color:#8fd3ff;border:1px solid #8fd3ff55",
+}
+
+
+def _build_official_alerts(p: dict) -> str:
+    """處置 / 注意 / 即將除權息：放在卡片標題下方（買之前最該先看到的）"""
+    try:
+        f = _off.flags_for(p["ticker"], _official_flags())
+        badges = _off.flag_badges(f)
+        if not badges:
+            return ""
+        chips = "".join(
+            f'<span style="{_ALERT_STYLE[tone]};border-radius:6px;padding:3px 9px;font-size:12.5px;'
+            f'font-weight:600;white-space:nowrap">{txt}</span>' for tone, txt in badges)
+        notes = _off.flag_notes(f)
+        note = (f'<div style="font-size:12px;color:#e6c79c;margin-top:5px;line-height:1.55">{"；".join(notes)}</div>'
+                if notes else "")
+        return (f'<div style="margin:2px 0 10px"><div style="display:flex;gap:6px;flex-wrap:wrap">{chips}</div>'
+                f'{note}</div>')
+    except Exception:
+        return ""
+
+
 def _build_official_row(p: dict, prices: dict, pos_cost: float = 0) -> str:
     try:
         fl = _official_flags()
         t = p["ticker"]
         tags = []
-        cls = {"bad": "fund-tag-warn", "warn": "fund-tag-warn", "info": "fund-tag-neutral"}
-        f = _off.flags_for(t, fl)
-        for tone, txt in _off.flag_badges(f):
-            tags.append(f'<span class="{cls[tone]}">{txt}</span>')
         v = _off.valuation_view(t, TECH_UNIVERSE.get(t, {}).get("sector", ""), fl, TECH_UNIVERSE)
         if v.get("pe"):
             vc = {"good": "fund-tag", "warn": "fund-tag-warn"}.get(v["tone"], "fund-tag-neutral")
@@ -1800,9 +1822,7 @@ def _build_official_row(p: dict, prices: dict, pos_cost: float = 0) -> str:
             tags.append(f'<span class="fund-tag-neutral">β {b:.2f}</span>')
         if not tags:
             return ""
-        notes = _off.flag_notes(f)
-        note = (f'<div style="font-size:11px;color:#ffb74d;margin-top:3px">{"；".join(notes)}</div>' if notes else "")
-        return f'<div class="fund-row">{"".join(tags)}</div>{note}'
+        return f'<div class="fund-row">{"".join(tags)}</div>'
     except Exception:
         return ""
 
@@ -2067,14 +2087,14 @@ def _build_flow_panel(flow: dict, is_open: bool) -> str:
     if above:
         vwap_badge = (
             f'<span style="background:#2a0a0a;border:1px solid #7a2020;'
-            f'border-radius:10px;padding:2px 8px;color:#ef5350;font-size:11px">'
+            f'border-radius:10px;padding:2px 8px;color:#ef5350;font-size:12px">'
             f'▲ 站上 +{vwap_diff:.1f}%</span>'
         )
         vwap_desc = "多方掌控節奏"
     else:
         vwap_badge = (
             f'<span style="background:#0a2a14;border:1px solid #1a5c2a;'
-            f'border-radius:10px;padding:2px 8px;color:#4caf7d;font-size:11px">'
+            f'border-radius:10px;padding:2px 8px;color:#4caf7d;font-size:12px">'
             f'▼ 跌破 -{vwap_diff:.1f}%</span>'
         )
         vwap_desc = "空方壓制反彈"
@@ -2093,12 +2113,12 @@ def _build_flow_panel(flow: dict, is_open: bool) -> str:
     streak_html = ""
     if consec_b >= 3:
         streak_html = (
-            f'<div style="font-size:11px;color:#ef5350;margin-top:3px">'
+            f'<div style="font-size:12px;color:#ef5350;margin-top:3px">'
             f'▶ 連續 {consec_b} 根陽線，上升動能持續</div>'
         )
     elif consec_s >= 3:
         streak_html = (
-            f'<div style="font-size:11px;color:#4caf7d;margin-top:3px">'
+            f'<div style="font-size:12px;color:#4caf7d;margin-top:3px">'
             f'▶ 連續 {consec_s} 根陰線，賣壓尚未釋放</div>'
         )
 
@@ -2154,16 +2174,16 @@ def _build_flow_panel(flow: dict, is_open: bool) -> str:
         # ── VWAP row ──
         f'<div style="display:flex;align-items:center;gap:10px;'
         f'margin-bottom:9px;font-size:12px;flex-wrap:wrap">'
-        f'<span style="color:#555;min-width:68px">VWAP 均量線</span>'
+        f'<span style="color:#94a3b8;min-width:68px">VWAP 均量線</span>'
         f'<span style="color:#c0d4ff;font-weight:700">NT${vwap:.1f}</span>'
         f'{vwap_badge}'
-        f'<span style="color:#666;font-size:11px">{vwap_desc}</span>'
+        f'<span style="color:#94a3b8;font-size:12px">{vwap_desc}</span>'
         f'</div>'
 
         # ── Buy / sell pressure bar ──
         f'<div style="margin-bottom:9px">'
         f'<div style="display:flex;justify-content:space-between;'
-        f'font-size:11px;margin-bottom:3px">'
+        f'font-size:12px;margin-bottom:3px">'
         f'<span style="color:#ef5350">🔴 買盤壓力 {buy_pct:.0f}%</span>'
         f'<span style="color:#4caf7d">🟢 賣盤壓力 {sell_pct:.0f}%</span>'
         f'</div>'
@@ -2175,7 +2195,7 @@ def _build_flow_panel(flow: dict, is_open: bool) -> str:
 
         # ── K-bar sequence ──
         f'<div style="margin-bottom:9px">'
-        f'<div style="font-size:11px;color:#555;margin-bottom:3px">'
+        f'<div style="font-size:12px;color:#94a3b8;margin-bottom:3px">'
         f'近 {len(bar_seq)} 根{"日" if is_fallback else "5分"}K棒方向（左舊右新）　'
         f'<span style="color:#ef5350">█</span>陽線&nbsp;'
         f'<span style="color:#4caf7d">█</span>陰線</div>'
@@ -2188,18 +2208,18 @@ def _build_flow_panel(flow: dict, is_open: bool) -> str:
             f'<div style="display:flex;gap:20px;flex-wrap:wrap;'
             f'font-size:12px;margin-bottom:11px">'
             f'<div>'
-            f'<span style="color:#555">累積淨買量　</span>'
+            f'<span style="color:#94a3b8">累積淨買量　</span>'
             f'<span style="color:{delta_col};font-weight:700">'
             f'{delta_arrow} {delta_label}</span>'
-            f'<span style="color:#444;font-size:11px"> {delta_trend_str}</span>'
+            f'<span style="color:#94a3b8;font-size:12px"> {delta_trend_str}</span>'
             f'</div>'
             + (
                 f'<div>'
-                f'<span style="color:#555">今日量能速度　</span>'
+                f'<span style="color:#94a3b8">今日量能速度　</span>'
                 f'<span style="color:{pace_col}">{pace_label}</span>'
                 f'</div>'
                 if not is_fallback else
-                f'<div style="font-size:11px;color:#444;align-self:center">'
+                f'<div style="font-size:12px;color:#94a3b8;align-self:center">'
                 f'（盤中5分K不足，以日K趨勢呈現）</div>'
             )
             + f'</div>'
@@ -2269,11 +2289,11 @@ def _build_future_card(ticker: str, meta: dict, price: float, chg_pct: float) ->
         # ── Badges ──
         f'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">'
         f'<span style="background:{stage_border}18;color:{stage_border};border:1px solid {stage_border}55;'
-        f'border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700">{stage} {stage_lbl}</span>'
+        f'border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700">{stage} {stage_lbl}</span>'
         f'<span style="background:#0a1628;color:#7eb3ff;border:1px solid #1a56db33;'
-        f'border-radius:20px;padding:2px 10px;font-size:11px">⏱ {horizon}</span>'
+        f'border-radius:20px;padding:2px 10px;font-size:12px">⏱ {horizon}</span>'
         f'<span style="background:{risk_col}15;color:{risk_col};border:1px solid {risk_col}44;'
-        f'border-radius:20px;padding:2px 10px;font-size:11px">⚠️ 風險 {risk}</span>'
+        f'border-radius:20px;padding:2px 10px;font-size:12px">⚠️ 風險 {risk}</span>'
         f'</div>'
 
         # ── Thesis ──
@@ -2285,18 +2305,18 @@ def _build_future_card(ticker: str, meta: dict, price: float, chg_pct: float) ->
         f'</div>'
 
         # ── Nvidia analog ──
-        f'<div style="font-size:11px;color:#555;font-style:italic;margin-bottom:12px;'
+        f'<div style="font-size:12px;color:#94a3b8;font-style:italic;margin-bottom:12px;'
         f'padding-left:10px;border-left:2px solid #1e1e2e">💡 成長類比：{nv_analog}</div>'
 
         # ── TAM + Catalyst ──
         f'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">'
         f'<div style="flex:1;min-width:160px;background:#080f1a;border:1px solid #1a2a40;'
         f'border-radius:6px;padding:8px 12px">'
-        f'<div style="font-size:10px;color:#3a3a4a;margin-bottom:4px;font-weight:600">🌐 市場規模（TAM）</div>'
+        f'<div style="font-size:11px;color:#3a3a4a;margin-bottom:4px;font-weight:600">🌐 市場規模（TAM）</div>'
         f'<div style="font-size:12px;color:#a0b8d4;line-height:1.5">{tam}</div></div>'
         f'<div style="flex:1;min-width:160px;background:#080f1a;border:1px solid #1a2a40;'
         f'border-radius:6px;padding:8px 12px">'
-        f'<div style="font-size:10px;color:#3a3a4a;margin-bottom:4px;font-weight:600">🔑 關鍵催化劑</div>'
+        f'<div style="font-size:11px;color:#3a3a4a;margin-bottom:4px;font-weight:600">🔑 關鍵催化劑</div>'
         f'<div style="font-size:12px;color:#a0b8d4;line-height:1.5">{catalyst}</div></div>'
         f'</div>'
 
@@ -2429,7 +2449,7 @@ def _build_kbar_fi_row(sres: dict) -> str:
     elif fi_net <= -500: fi_html = f'<span style="color:#4caf7d">外資賣{abs(fi_net):,.0f}張</span>'
     elif fi_net > 0:     fi_html = f'<span style="color:#ff9800">外資小買</span>'
     elif fi_net < 0:     fi_html = f'<span style="color:#607d8b">外資小賣</span>'
-    else:                fi_html = f'<span style="color:#444">外資中立</span>'
+    else:                fi_html = f'<span style="color:#94a3b8">外資中立</span>'
 
     # ── KD 指標 ──────────────────────────────────────────────────────────
     kd_sig = sres.get("kd_signal", "")
@@ -2448,7 +2468,7 @@ def _build_kbar_fi_row(sres: dict) -> str:
         kd_html = (f'<span style="color:{_kd_col};font-size:10.5px">'
                    f'{_kd_lbl}（K{kd_k:.0f}/D{kd_d:.0f}）</span>')
     else:
-        kd_html = f'<span style="color:#444;font-size:10.5px">KD {kd_k:.0f}/{kd_d:.0f}</span>'
+        kd_html = f'<span style="color:#94a3b8;font-size:10.5px">KD {kd_k:.0f}/{kd_d:.0f}</span>'
 
     # ── 布林通道 ─────────────────────────────────────────────────────────
     bb_sig   = sres.get("bb_signal", "")
@@ -2496,7 +2516,7 @@ def _build_kbar_fi_row(sres: dict) -> str:
     # Row 1: K棒 + 外資
     row1 = (
         f'<div style="display:flex;justify-content:space-between;align-items:center;'
-        f'padding:4px 8px;font-size:11px">'
+        f'padding:4px 8px;font-size:12px">'
         f'<span>🕯️ <span style="color:{k_col};font-weight:600">{pattern}</span></span>'
         f'{fi_html}'
         f'</div>'
@@ -2504,14 +2524,14 @@ def _build_kbar_fi_row(sres: dict) -> str:
     # Row 2: KD + BB + OBV (compact badges)
     badges = " ".join(x for x in [kd_html, bb_html, obv_html] if x)
     row2 = (
-        f'<div style="display:flex;flex-wrap:wrap;gap:6px;padding:3px 8px 4px;font-size:11px">'
+        f'<div style="display:flex;flex-wrap:wrap;gap:6px;padding:3px 8px 4px;font-size:12px">'
         f'{badges}'
         f'</div>'
     ) if badges else ""
     # Row 3: Stage + 52w position
     tags = " ".join(x for x in [stage_html, w52_html] if x)
     row3 = (
-        f'<div style="display:flex;flex-wrap:wrap;gap:6px;padding:2px 8px 5px;font-size:11px">'
+        f'<div style="display:flex;flex-wrap:wrap;gap:6px;padding:2px 8px 5px;font-size:12px">'
         f'{tags}'
         f'</div>'
     ) if tags else ""
@@ -2538,7 +2558,7 @@ def _build_trade_check(p: dict, prices: dict) -> str:
         return _trade_check_cached(p["ticker"], p["last_price"], p["stop_loss"], p["target_price"],
                                    (prices or {}).get(p["ticker"]))
     except Exception:
-        return '<div style="font-size:11px;color:#888;margin:6px 0">🛡 交易前檢查暫時無法計算</div>'
+        return '<div style="font-size:12px;color:#888;margin:6px 0">🛡 交易前檢查暫時無法計算</div>'
 
 
 def _build_signal_badge(p: dict, show_rr: bool = True) -> str:
@@ -2570,7 +2590,7 @@ def _build_signal_badge(p: dict, show_rr: bool = True) -> str:
     rr_col = "#69f0ae" if rr >= 2 else ("#ffd54f" if rr >= 1.5 else "#ef5350")
     rr_tip = "" if rr >= 1.5 else "（報酬不夠覆蓋風險）"
     tf_html = (
-        f'<div style="display:flex;gap:14px;margin-top:4px;flex-wrap:wrap;font-size:11px">'
+        f'<div style="display:flex;gap:14px;margin-top:4px;flex-wrap:wrap;font-size:12px">'
         + (f'<span style="color:{wk_col}">📅 {wk_lbl}</span>' if wk_lbl else "")
         + (f'<span style="color:{rr_col}">⚖️ 風險報酬比 1:{rr:.1f}{rr_tip}</span>' if show_rr and rr > 0 else "")
         + '</div>'
@@ -2583,10 +2603,10 @@ def _build_signal_badge(p: dict, show_rr: bool = True) -> str:
         dd_col = "#ef5350" if dd >= 15 else ("#ffd54f" if dd >= 8 else "#69f0ae")
         stats_html = (
             f'<div style="display:flex;gap:14px;margin-top:5px;flex-wrap:wrap">'
-            f'<span style="font-size:11px;color:#888">策略回測（近期{n}次）</span>'
-            f'<span style="font-size:11px;color:{wr_col};font-weight:700">勝率 {wr:.0f}%</span>'
-            f'<span style="font-size:11px;color:{pf_col}">獲利因子 {pf:.2f}</span>'
-            f'<span style="font-size:11px;color:{dd_col}">最大回撤 −{dd:.1f}%</span>'
+            f'<span style="font-size:12px;color:#888">策略回測（近期{n}次）</span>'
+            f'<span style="font-size:12px;color:{wr_col};font-weight:700">勝率 {wr:.0f}%</span>'
+            f'<span style="font-size:12px;color:{pf_col}">獲利因子 {pf:.2f}</span>'
+            f'<span style="font-size:12px;color:{dd_col}">最大回撤 −{dd:.1f}%</span>'
             f'</div>'
         )
 
@@ -2595,9 +2615,9 @@ def _build_signal_badge(p: dict, show_rr: bool = True) -> str:
         f'border-radius:6px;padding:8px 12px;margin:6px 0">'
         f'<div style="display:flex;align-items:center;gap:10px">'
         f'<span style="color:{sig_color};font-size:13px;font-weight:700">{sig_text}</span>'
-        f'<span style="color:#888;font-size:11px">訊號強度 {conf}%</span>'
+        f'<span style="color:#888;font-size:12px">訊號強度 {conf}%</span>'
         f'</div>'
-        f'<div style="font-size:11px;margin-top:3px">{reason_html}</div>'
+        f'<div style="font-size:12px;margin-top:3px">{reason_html}</div>'
         f'{tf_html}'
         f'{stats_html}'
         f'</div>'
@@ -2633,8 +2653,8 @@ def _build_trading_plan_html(p: dict) -> str:
 
     sr_html = (
         f'<div style="background:#0a1020;border-radius:6px;padding:8px 12px;margin-bottom:10px">'
-        f'<div style="font-size:11px;font-weight:700;color:#7eb3ff;margin-bottom:6px">📐 支撐與壓力區</div>'
-        f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:11px">'
+        f'<div style="font-size:12px;font-weight:700;color:#7eb3ff;margin-bottom:6px">📐 支撐與壓力區</div>'
+        f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:12px">'
         f'<div style="color:#ef5350">壓力 R1 <b>NT${r1}</b>　R2 <b>NT${r2}</b>　R3 <b>NT${r3}</b></div>'
         f'<div style="color:#00c853">支撐 S1 <b>NT${s1}</b>　S2 <b>NT${s2}</b>　S3 <b>NT${s3}</b></div>'
         f'<div style="color:#ffd54f">Fib 61.8% <b>NT${f618}</b>　50% <b>NT${f50}</b>　38.2% <b>NT${f382}</b></div>'
@@ -2682,8 +2702,8 @@ def _build_longterm_plan_html(p: dict) -> str:
 
     sr_html = (
         f'<div style="background:#0a1020;border-radius:6px;padding:8px 12px;margin-bottom:10px">'
-        f'<div style="font-size:11px;font-weight:700;color:#7eb3ff;margin-bottom:6px">📐 支撐與壓力區（長線建倉參考）</div>'
-        f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:11px">'
+        f'<div style="font-size:12px;font-weight:700;color:#7eb3ff;margin-bottom:6px">📐 支撐與壓力區（長線建倉參考）</div>'
+        f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:12px">'
         f'<div style="color:#ef5350">壓力 R1 <b>NT${r1}</b>　R2 <b>NT${r2}</b></div>'
         f'<div style="color:#00c853">支撐 S1 <b>NT${s1}</b>　S2 <b>NT${s2}</b></div>'
         f'<div style="color:#ffd54f">Fib 61.8% <b>NT${f618}</b>（強支撐/建倉區）　50% <b>NT${f50}</b>　38.2% <b>NT${f382}</b></div>'
@@ -2726,7 +2746,7 @@ def render_query_card(ticker, sres, live_d, key_sfx, flow: dict = None):
             f'</div>'
         )
     else:
-        live_html = f'<div class="live-in-card"><span style="color:#555">收盤 NT${sres["last_price"]:.1f}</span></div>'
+        live_html = f'<div class="live-in-card"><span style="color:#94a3b8">收盤 NT${sres["last_price"]:.1f}</span></div>'
 
     in_watch = ticker in st.session_state.watchlist
     _star = "★" if in_watch else "☆"
@@ -2747,7 +2767,8 @@ def render_query_card(ticker, sres, live_d, key_sfx, flow: dict = None):
         f'<span style="font-size:13px;color:{vcolor};font-weight:700;margin-left:auto">{verdict}</span>'
         f'<span style="font-size:20px;color:{_scol};line-height:1;margin-left:10px">{_star}</span>'
         f'</div>'
-        f'{live_html}'
+        + _build_official_alerts({"ticker": ticker})
+        + f'{live_html}'
         f'<div class="price-row">'
         f'<span class="arrow">目標</span>'
         f'<span class="price-target">NT${sres["target_price"]:.1f}</span>'
@@ -2764,7 +2785,7 @@ def render_query_card(ticker, sres, live_d, key_sfx, flow: dict = None):
         + _build_flow_panel(flow or {}, _is_market_open())
         + f'<div class="catalyst">📌 {cat_str}</div>'
         f'<div class="conf-wrap"><div class="conf-bar" style="width:{int(sc)}%;background:{bar_color}"></div></div>'
-        f'<div style="font-size:11px;color:#555;margin-top:3px">信心指數 {sc}/100</div>'
+        f'<div style="font-size:12px;color:#94a3b8;margin-top:3px">信心指數 {sc}/100</div>'
         f'</div>'
         f'</div>',
         unsafe_allow_html=True
@@ -2794,10 +2815,10 @@ def render_query_card(ticker, sres, live_d, key_sfx, flow: dict = None):
         st.markdown(
             f'<div style="background:#0c1018;border-left:3px solid {_border_col};'
             f'border-radius:0 8px 8px 0;padding:14px 16px;margin:-4px 0 10px 0">'
-            f'<div style="font-size:11px;color:#555;margin-bottom:8px">{_label}</div>'
+            f'<div style="font-size:12px;color:#94a3b8;margin-bottom:8px">{_label}</div>'
             f'<div style="font-size:13px;font-weight:600;color:{_reason_col};line-height:1.7">'
             f'{_reason}</div>'
-            f'<div style="margin-top:10px;font-size:11px;color:#333;'
+            f'<div style="margin-top:10px;font-size:12px;color:#94a3b8;'
             f'border-top:1px solid #1a1a2a;padding-top:6px">'
             f'評分細項：{_score_breakdown}</div>'
             f'</div>',
@@ -2836,7 +2857,7 @@ def render_query_card(ticker, sres, live_d, key_sfx, flow: dict = None):
                 _def_tgt, _def_dir = 45.0, "below"
 
             st.markdown(
-                '<div style="font-size:12px;color:#666;margin:8px 0 4px">'
+                '<div style="font-size:12px;color:#94a3b8;margin:8px 0 4px">'
                 '📡 設定 RSI 到達目標值時提醒我</div>',
                 unsafe_allow_html=True
             )
@@ -2951,15 +2972,15 @@ def render_holdings_live(holdings_list: list, prices: dict, total_cost_: float):
     st.markdown(
         f'<div class="card">'
         f'<div style="display:flex;justify-content:space-between;margin-bottom:14px">'
-        f'<div><div style="font-size:11px;color:#555">總投入成本</div>'
+        f'<div><div style="font-size:12px;color:#94a3b8">總投入成本</div>'
         f'<div style="font-size:18px;font-weight:700;color:#e0e0e0">NT${total_cost_:,.0f}</div></div>'
         f'<div style="text-align:right">'
-        f'<div style="font-size:11px;color:#555">即時市值</div>'
+        f'<div style="font-size:12px;color:#94a3b8">即時市值</div>'
         f'<div style="font-size:18px;font-weight:700;color:#e0e0e0">NT${_live_val:,.0f}</div>'
         f'</div></div>'
         f'<div style="text-align:center;padding:10px 0 12px;'
         f'border-top:1px solid #252d45;border-bottom:1px solid #252d45">'
-        f'<div style="font-size:11px;color:#777;letter-spacing:0.8px;margin-bottom:6px">總損益</div>'
+        f'<div style="font-size:12px;color:#777;letter-spacing:0.8px;margin-bottom:6px">總損益</div>'
         f'<div style="font-size:44px;font-weight:900;color:{_pc};line-height:1.05">'
         f'{_pa}&nbsp;NT${abs(_live_pnl):,.0f}</div>'
         f'<div style="font-size:22px;font-weight:700;color:{_pc};margin-top:2px">'
@@ -2970,12 +2991,12 @@ def render_holdings_live(holdings_list: list, prices: dict, total_cost_: float):
         f'<div style="position:absolute;left:50%;top:0;width:2px;height:10px;background:#2a2a4a"></div>'
         f'<div style="position:absolute;{_bsi}width:{_bh:.1f}%;height:10px;'
         f'background:{_pc};border-radius:{_bra}"></div></div>'
-        f'<div style="display:flex;justify-content:space-between;font-size:10px;'
+        f'<div style="display:flex;justify-content:space-between;font-size:11px;'
         f'color:#3a3a5a;margin-top:4px"><span>← 虧損</span><span>損平點</span><span>獲利 →</span></div>'
         f'</div>'
         f'<div style="margin-top:10px;padding-top:10px;border-top:1px solid #1a1a2e;'
         f'display:flex;justify-content:space-between;align-items:center">'
-        f'<span style="font-size:12px;color:#555">今日損益</span>'
+        f'<span style="font-size:12px;color:#94a3b8">今日損益</span>'
         f'<div>'
         f'<span style="font-size:15px;font-weight:700;color:{_tc}">'
         f'{_ta}&nbsp;NT${abs(_live_td):,.0f}</span>'
@@ -3033,7 +3054,7 @@ def render_holdings_live(holdings_list: list, prices: dict, total_cost_: float):
             _sbg, _scl, _ico = "#0d1117", "#555", "⚫"
 
         _live_badge = (
-            f'<span style="font-size:10px;background:#1a3a1a;color:#00c853;'
+            f'<span style="font-size:11px;background:#1a3a1a;color:#00c853;'
             f'border-radius:3px;padding:1px 5px;margin-left:4px">● LIVE</span>'
             if _is_open and _lp_v > 0 else ""
         )
@@ -3042,7 +3063,7 @@ def render_holdings_live(holdings_list: list, prices: dict, total_cost_: float):
         _ts_line = ""
         if _tgt > 0 and _stp > 0:
             _ts_line = (
-                f'<div style="font-size:11px;color:#555;margin-top:4px">'
+                f'<div style="font-size:12px;color:#94a3b8;margin-top:4px">'
                 f'🎯 目標 NT${_tgt}　　🛡 止損 NT${_stp}</div>'
             )
 
@@ -3050,7 +3071,7 @@ def render_holdings_live(holdings_list: list, prices: dict, total_cost_: float):
         _reason_line = ""
         if _reasons:
             _reason_line = (
-                f'<div style="font-size:11px;color:{_scl};opacity:0.85;margin-top:3px">'
+                f'<div style="font-size:12px;color:{_scl};opacity:0.85;margin-top:3px">'
                 f'{_reasons[0]}</div>'
             )
 
@@ -3073,8 +3094,8 @@ def render_holdings_live(holdings_list: list, prices: dict, total_cost_: float):
             # Row 2: P&L vs cost
             f'<div style="display:flex;align-items:center;gap:8px;'
             f'font-size:12px;margin-bottom:8px">'
-            f'<span style="color:#555">成本&nbsp;NT${_cost_v:.1f}</span>'
-            f'<span style="color:#333">→</span>'
+            f'<span style="color:#94a3b8">成本&nbsp;NT${_cost_v:.1f}</span>'
+            f'<span style="color:#94a3b8">→</span>'
             f'<span style="font-size:15px;font-weight:800;color:{_pc2}">'
             f'{_pa2}&nbsp;{abs(_pnl_pct):.1f}%</span>'
             f'<span style="font-size:12px;color:{_pc2}">'
@@ -3139,9 +3160,9 @@ def render_news_alerts():
             f'<div style="background:{bg};border:1px solid {border};'
             f'border-left:5px solid {border};border-radius:8px;'
             f'padding:10px 16px;margin:3px 0">'
-            f'<div style="color:{border};font-size:11px;font-weight:700;'
+            f'<div style="color:{border};font-size:12px;font-weight:700;'
             f'letter-spacing:0.5px">{icon} {label}'
-            f'　<span style="color:#666;font-weight:400">'
+            f'　<span style="color:#94a3b8;font-weight:400">'
             f'{a["source"]}　{age_s}</span></div>'
             f'<div style="color:#f0f0f0;font-size:14px;margin-top:4px;'
             f'line-height:1.45">{a["title"]}</div>'
@@ -3252,7 +3273,7 @@ def render_rsi_monitor(monitored_tickers: list, prices: dict):
             price_html = (f'<span style="font-size:14px;font-weight:700;color:{_lc}">'
                           f'NT${live_price:.1f} {_arr}{abs(_chg_pct):.1f}%</span>')
         else:
-            price_html = '<span style="font-size:13px;color:#555">—</span>'
+            price_html = '<span style="font-size:13px;color:#94a3b8">—</span>'
 
         # Velocity display
         _vc  = "#ef5350" if rsi_vel > 0.3 else ("#00c853" if rsi_vel < -0.3 else "#555")
@@ -3294,7 +3315,7 @@ def render_rsi_monitor(monitored_tickers: list, prices: dict):
             f'<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">'
             f'<span style="font-size:15px;font-weight:700;color:#f0f0f0">{_code} {_name}</span>'
             f'{price_html}'
-            f'<span style="font-size:11px;color:#444;margin-left:auto">{now_str}</span>'
+            f'<span style="font-size:12px;color:#94a3b8;margin-left:auto">{now_str}</span>'
             f'</div>'
 
             # ── RSI big + velocity + target ──
@@ -3302,7 +3323,7 @@ def render_rsi_monitor(monitored_tickers: list, prices: dict):
             f'<span style="font-size:32px;font-weight:800;color:{rsi_col};line-height:1">'
             f'RSI {current_rsi}</span>'
             f'{_vel_html}'
-            f'<span style="font-size:12px;color:#555;margin-left:auto">'
+            f'<span style="font-size:12px;color:#94a3b8;margin-left:auto">'
             f'目標：{dir_label} {target_rsi:.0f}</span>'
             f'</div>'
 
@@ -3325,13 +3346,13 @@ def render_rsi_monitor(monitored_tickers: list, prices: dict):
             f'<div style="position:absolute;top:0;bottom:0;'
             f'left:calc({_tp}% - 1px);width:2px;background:#7eb3ff;border-radius:1px"></div>'
             f'<div style="position:absolute;bottom:18px;'
-            f'left:calc({_tp}% - 12px);font-size:10px;color:#7eb3ff;white-space:nowrap">'
+            f'left:calc({_tp}% - 12px);font-size:11px;color:#7eb3ff;white-space:nowrap">'
             f'目標 {target_rsi:.0f}</div>'
             f'</div>'
 
             # Zone labels
             f'<div style="display:flex;justify-content:space-between;'
-            f'font-size:10px;color:#333;margin-top:10px">'
+            f'font-size:11px;color:#94a3b8;margin-top:10px">'
             f'<span>0</span><span>30 超賣</span>'
             f'<span>50 中性</span><span>70 超買</span><span>100</span>'
             f'</div>'
@@ -3378,7 +3399,7 @@ with _mi_col:
             f'<span style="color:#888;font-size:13px">加權指數　</span>'
             f'<span style="font-size:16px;font-weight:700;color:#f0f0f0">{idx_val}</span>'
             f'　<span style="color:{mkt_col};font-size:14px">{idx_chg}</span>'
-            f'　<span style="color:#555;font-size:12px">｜　'
+            f'　<span style="color:#94a3b8;font-size:12px">｜　'
             f'<span style="color:#7eb3ff;font-weight:600">{_slot_label}</span>'
             f'　{_epoch_ymd} {data["ts"]}'
             f'　｜　下次 {_next_upd}'
@@ -3426,7 +3447,7 @@ if st.session_state.view_mode == "search":
                     _n = int(_code)
                     if 3000 <= _n <= 3999 or 4000 <= _n <= 4999:
                         _hint = "（提示：部分3xxx/4xxx為興櫃股，yfinance不支援興櫃）"
-                _hint_html = (f'<br><span style="font-size:11px;color:#777">{_hint}</span>'
+                _hint_html = (f'<br><span style="font-size:12px;color:#777">{_hint}</span>'
                               if _hint else "")
                 st.markdown(
                     f'<div style="background:#1a0a0a;border-left:3px solid #c0392b;'
@@ -3531,7 +3552,7 @@ def render_category_cards(picks, prices, show_chart):
             live_badge = ((f'<span class="live-badge">● LIVE</span>' if _src != "Yahoo 1分K（延遲）"
                            else '<span class="closed-badge">延遲</span>') if is_open and d["live"]
                           else '<span class="closed-badge">收盤價</span>')
-            live_badge += f'<span style="color:#666;font-size:10px;margin-left:4px">{_src}</span>' if _src else ""
+            live_badge += f'<span style="color:#94a3b8;font-size:11px;margin-left:4px">{_src}</span>' if _src else ""
             live_block = (
                 f'<div class="live-in-card">'
                 f'<span class="live-big" style="color:{lc}">{lp:.1f}</span>'
@@ -3543,7 +3564,7 @@ def render_category_cards(picks, prices, show_chart):
         else:
             lp = p["last_price"]
             chg_pct = 0
-            live_block = '<div class="live-in-card"><span style="color:#555">等待開盤資料…</span></div>'
+            live_block = '<div class="live-in-card"><span style="color:#94a3b8">等待開盤資料…</span></div>'
 
         # Near-limit-up safety override
         _live_chg_now = chg_pct
@@ -3573,7 +3594,7 @@ def render_category_cards(picks, prices, show_chart):
             _star_clicked = st.button(_star, key=f"star_cat_{p['ticker']}", width="stretch", help="追蹤")
 
         # Score label
-        _score_html = f'<div style="font-size:11px;color:#555;margin-top:3px">類別評分 {sc}/100</div>'
+        _score_html = f'<div style="font-size:12px;color:#94a3b8;margin-top:3px">類別評分 {sc}/100</div>'
 
         _cat_flow = _flow_map.get(p["ticker"], {})
         st.markdown(
@@ -3585,7 +3606,8 @@ def render_category_cards(picks, prices, show_chart):
             f'<span class="stock-sub">{p["en"]}</span>'
             f'<span style="margin-left:auto;font-size:20px;color:{_scol};line-height:1">{_star}</span>'
             f'</div>'
-            f'{live_block}'
+            + _build_official_alerts(p)
+            + f'{live_block}'
             f'<div class="price-row">'
             f'<span class="arrow">目標</span>'
             f'<span class="price-target">NT${p["target_price"]:.1f}</span>'
@@ -3873,31 +3895,31 @@ if st.session_state.view_mode == "categories":
             f'<div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:stretch">'
             # RSI tile
             f'<div style="background:#0a0f1a;border-radius:8px;padding:10px 16px;min-width:120px">'
-            f'<div style="font-size:10px;color:#555;margin-bottom:2px">板塊平均 RSI</div>'
+            f'<div style="font-size:11px;color:#94a3b8;margin-bottom:2px">板塊平均 RSI</div>'
             f'<div style="font-size:18px;font-weight:700;color:#e0e0e0">{_avg_rsi}'
             f' <span style="font-size:12px">{_rsi_emoji}</span></div>'
-            f'<div style="font-size:11px;color:#666">{_rsi_label}</div>'
+            f'<div style="font-size:12px;color:#94a3b8">{_rsi_label}</div>'
             f'</div>'
             # 5d momentum tile
             f'<div style="background:#0a0f1a;border-radius:8px;padding:10px 16px;min-width:120px">'
-            f'<div style="font-size:10px;color:#555;margin-bottom:2px">5日板塊動能</div>'
+            f'<div style="font-size:11px;color:#94a3b8;margin-bottom:2px">5日板塊動能</div>'
             f'<div style="font-size:18px;font-weight:700;'
             f'color:{"#ef5350" if _avg_mom5>=0 else "#00c853"}">{_avg_mom5:+.1f}%</div>'
-            f'<div style="font-size:11px;color:#666">近5個交易日均漲跌</div>'
+            f'<div style="font-size:12px;color:#94a3b8">近5個交易日均漲跌</div>'
             f'</div>'
             # Today tile
             f'<div style="background:#0a0f1a;border-radius:8px;padding:10px 16px;min-width:120px">'
-            f'<div style="font-size:10px;color:#555;margin-bottom:2px">今日板塊表現</div>'
+            f'<div style="font-size:11px;color:#94a3b8;margin-bottom:2px">今日板塊表現</div>'
             f'<div style="font-size:18px;font-weight:700;'
             f'color:{"#ef5350" if _avg_mom1>=0 else "#00c853"}">{_avg_mom1:+.2f}%</div>'
-            f'<div style="font-size:11px;color:#666">{"盤中即時" if _is_market_open() else "昨日收盤"}</div>'
+            f'<div style="font-size:12px;color:#94a3b8">{"盤中即時" if _is_market_open() else "昨日收盤"}</div>'
             f'</div>'
             # Near-limit warning tile (only if relevant)
             + (f'<div style="background:#1a0505;border:1px solid #c0392b;border-radius:8px;'
                f'padding:10px 16px;min-width:120px">'
-               f'<div style="font-size:10px;color:#c0392b;margin-bottom:2px">⚠️ 近漲停已排除</div>'
+               f'<div style="font-size:11px;color:#c0392b;margin-bottom:2px">⚠️ 近漲停已排除</div>'
                f'<div style="font-size:18px;font-weight:700;color:#ff5252">{_n_hot} 檔</div>'
-               f'<div style="font-size:11px;color:#666">已自動過濾，不建議追高</div>'
+               f'<div style="font-size:12px;color:#94a3b8">已自動過濾，不建議追高</div>'
                f'</div>'
                if _n_hot > 0 else "")
             + f'</div>',
@@ -4141,42 +4163,42 @@ if us_data and (us_data.get("macro_score", 0) != 0 or us_data.get("sox", {}).get
         # Title row
         f'<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">'
         f'<span style="font-size:14px;font-weight:700;color:#7eb3ff">🌍 美股隔夜概況</span>'
-        f'<span style="font-size:11px;color:#555">（{_epoch}）</span>'
+        f'<span style="font-size:12px;color:#94a3b8">（{_epoch}）</span>'
         f'<span style="margin-left:auto;font-size:12px">{_sent_html}　'
         f'<span style="color:{_ms_col};font-weight:700">台股影響 {_ms:+.0f}</span></span>'
         f'</div>'
         # Indices row
         f'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px">'
         f'<div style="text-align:center">'
-        f'<div style="font-size:10px;color:#555">費半 SOX</div>'
+        f'<div style="font-size:11px;color:#94a3b8">費半 SOX</div>'
         f'<div style="font-size:16px;font-weight:700;color:{_c(_sox["pct"])}">'
         f'{_a(_sox["pct"])}{abs(_sox["pct"]):.1f}%</div>'
-        f'<div style="font-size:10px;color:#444">{_sox["val"]:.0f}</div></div>'
+        f'<div style="font-size:11px;color:#94a3b8">{_sox["val"]:.0f}</div></div>'
 
         f'<div style="text-align:center">'
-        f'<div style="font-size:10px;color:#555">那斯達克</div>'
+        f'<div style="font-size:11px;color:#94a3b8">那斯達克</div>'
         f'<div style="font-size:16px;font-weight:700;color:{_c(_nq["pct"])}">'
         f'{_a(_nq["pct"])}{abs(_nq["pct"]):.1f}%</div>'
-        f'<div style="font-size:10px;color:#444">{_nq["val"]:.0f}</div></div>'
+        f'<div style="font-size:11px;color:#94a3b8">{_nq["val"]:.0f}</div></div>'
 
         f'<div style="text-align:center">'
-        f'<div style="font-size:10px;color:#555">標普500</div>'
+        f'<div style="font-size:11px;color:#94a3b8">標普500</div>'
         f'<div style="font-size:16px;font-weight:700;color:{_c(_sp["pct"])}">'
         f'{_a(_sp["pct"])}{abs(_sp["pct"]):.1f}%</div>'
-        f'<div style="font-size:10px;color:#444">{_sp["val"]:.0f}</div></div>'
+        f'<div style="font-size:11px;color:#94a3b8">{_sp["val"]:.0f}</div></div>'
 
         f'<div style="text-align:center">'
-        f'<div style="font-size:10px;color:#555">VIX 恐慌</div>'
+        f'<div style="font-size:11px;color:#94a3b8">VIX 恐慌</div>'
         f'<div style="font-size:16px;font-weight:700;color:{"#ef5350" if _vix["val"] > 25 else "#00c853" if _vix["val"] < 15 else "#ffd54f"}">'
         f'{_vix["val"]:.1f}</div>'
-        f'<div style="font-size:10px;color:#444">{"偏高⚠️" if _vix["val"] > 25 else "正常"}</div></div>'
+        f'<div style="font-size:11px;color:#94a3b8">{"偏高⚠️" if _vix["val"] > 25 else "正常"}</div></div>'
         f'</div>'
         # ADR + USD row
         f'<div style="display:flex;gap:16px;font-size:12px;color:#888;border-top:1px solid #1a1a2e;padding-top:8px">'
         f'<span>台積電ADR <b style="color:{_c(_tsm["pct"])}">{_a(_tsm["pct"])}{abs(_tsm["pct"]):.1f}%</b></span>'
         f'<span>NVDA <b style="color:{_c(_nvda["pct"])}">{_a(_nvda["pct"])}{abs(_nvda["pct"]):.1f}%</b></span>'
         f'<span>美元/台幣 <b style="color:#e0e0e0">{_usd["val"]:.2f}</b>'
-        f' <span style="color:{_c(_usd["pct"])};font-size:10px">{_a(_usd["pct"])}{abs(_usd["pct"]):.2f}%</span></span>'
+        f' <span style="color:{_c(_usd["pct"])};font-size:11px">{_a(_usd["pct"])}{abs(_usd["pct"]):.2f}%</span></span>'
         f'</div>'
         f'</div>',
         unsafe_allow_html=True
@@ -4197,13 +4219,13 @@ _live_rsi_note  = "　●　已套用即時RSI" if _is_mkt_open else ""
 
 def _pc(v):
     if v is None:
-        return '<span style="color:#555">—</span>'
+        return '<span style="color:#94a3b8">—</span>'
     return f'<span style="color:{"#ef5350" if v >= 0 else "#00c853"}">{v:+.1f}%</span>'
 
 
 def _pm_est_html(pk: dict) -> str:
     v = pk.get("premarket_est_pct")
-    return "" if v is None else f'<span style="font-size:11px">預估開盤 {_pc(v)}</span>'
+    return "" if v is None else f'<span style="font-size:12px">預估開盤 {_pc(v)}</span>'
 
 
 def _premarket_html(pm: dict) -> str:
@@ -4219,7 +4241,7 @@ def _premarket_html(pm: dict) -> str:
         f'🌏 日韓開盤：日經 {_pc(a.get("nikkei"))}　KOSPI {_pc(a.get("kospi"))}　三星 {_pc(a.get("samsung"))}　'
         f'海力士 {_pc(a.get("hynix"))}　東京威力 {_pc(a.get("tel"))}{fut}<br>'
         f'→ <b>預估加權開盤 {_pc(pm["taiex_est_pct"])}</b>'
-        f'<span style="color:#555">（{pm.get("source", "")}，{pm.get("asof", "")}；排名已依預估開盤調整，跳空 ≥5% 不加分）</span>'
+        f'<span style="color:#94a3b8">（{pm.get("source", "")}，{pm.get("asof", "")}；排名已依預估開盤調整，跳空 ≥5% 不加分）</span>'
         '</div>')
 
 
@@ -4249,15 +4271,15 @@ if _mp_today and _mp.get("top_picks"):
         _mp_picks_html += (
             f'<div style="display:flex;align-items:center;gap:8px;padding:4px 0;'
             f'border-bottom:1px solid #1a2035;font-size:12px">'
-            f'<span style="color:#555;min-width:16px">#{_i}</span>'
+            f'<span style="color:#94a3b8;min-width:16px">#{_i}</span>'
             f'<span style="color:#ffd54f;font-weight:700;min-width:60px">{_pk_code} {_pk["name"]}</span>'
             f'<span style="background:#1a3a5c;color:#7eb3ff;border-radius:4px;'
-            f'padding:1px 6px;font-size:11px">{_pk["score"]}分</span>'
+            f'padding:1px 6px;font-size:12px">{_pk["score"]}分</span>'
             f'<span style="color:#aaa">NT${_pk["last_price"]:,.0f}</span>'
-            f'<span style="color:#555">RSI {_pk["rsi"]}</span>'
-            f'<span style="color:#888;font-size:11px">{_pk_labels}</span>'
+            f'<span style="color:#94a3b8">RSI {_pk["rsi"]}</span>'
+            f'<span style="color:#888;font-size:12px">{_pk_labels}</span>'
             + _pm_est_html(_pk)
-            + f'<span style="color:#444;margin-left:auto;font-size:11px">{_afford}</span>'
+            + f'<span style="color:#94a3b8;margin-left:auto;font-size:12px">{_afford}</span>'
             f'</div>'
         )
     _mp_pm_html = _premarket_html(_mp.get("premarket") or {})
@@ -4266,9 +4288,9 @@ if _mp_today and _mp.get("top_picks"):
         f'padding:10px 14px;margin-bottom:12px">'
         f'<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">'
         f'<span style="font-size:13px;color:#69f0ae;font-weight:700">{_mp_title}</span>'
-        f'<span style="font-size:11px;color:#555">{_mp["generated_at"]} 自動分析</span>'
+        f'<span style="font-size:12px;color:#94a3b8">{_mp["generated_at"]} 自動分析</span>'
         f'<span style="background:#1a2a1a;color:{_mp_mkt_color};border-radius:4px;'
-        f'padding:1px 8px;font-size:11px;margin-left:auto">'
+        f'padding:1px 8px;font-size:12px;margin-left:auto">'
         f'大盤 {_mp_mkt.get("label","")}</span>'
         f'</div>'
         f'{_mp_pm_html}'
@@ -4286,24 +4308,24 @@ st.markdown(
 st.markdown(
     f'<div style="background:#0a0f1a;border:1px solid #1a2035;border-radius:8px;'
     f'padding:8px 14px;margin:-4px 0 8px;display:flex;align-items:center;gap:10px">'
-    f'<span style="font-size:11px;color:{_freshness_col}">{_freshness_icon}</span>'
+    f'<span style="font-size:12px;color:{_freshness_col}">{_freshness_icon}</span>'
     f'<span style="font-size:12px;color:#7eb3ff;font-weight:700">{_slot_lbl}</span>'
-    f'<span style="font-size:12px;color:#555">'
+    f'<span style="font-size:12px;color:#94a3b8">'
     f'　分析時間：{data["ts"]}　｜　下次更新：{_next_lbl}{_live_rsi_note}'
     f'</span>'
-    f'<span style="margin-left:auto;font-size:11px;color:#333">'
+    f'<span style="margin-left:auto;font-size:12px;color:#94a3b8">'
     f'今日精選由系統自動計算，每個時段重新評分排序'
     f'｜法人資料日：{data.get("insti_date") or "⚠️ 目前抓不到"}</span>'
     f'</div>'
     f'<div style="display:flex;align-items:center;gap:6px;padding:6px 14px 10px;'
-    f'font-size:11px;color:#444">'
+    f'font-size:12px;color:#94a3b8">'
     f'<span style="color:#7eb3ff;font-weight:700">🔄 掃描</span>'
     f'<span>→</span><span style="color:#aeea00;font-weight:700">訊號</span>'
     f'<span>→</span><span style="color:#ffd54f;font-weight:700">計畫</span>'
     f'<span>→</span><span style="color:#f48fb1;font-weight:700">風控</span>'
     f'<span>→</span><span style="color:#69f0ae;font-weight:700">執行</span>'
     f'<span>→</span><span style="color:#ce93d8;font-weight:700">監控</span>'
-    f'<span style="margin-left:auto;color:#333">每支精選已完成全流程評估</span>'
+    f'<span style="margin-left:auto;color:#94a3b8">每支精選已完成全流程評估</span>'
     f'</div>',
     unsafe_allow_html=True
 )
@@ -4411,7 +4433,7 @@ def render_stock_cards(picks, prices, show_chart):
             live_badge = ((f'<span class="live-badge">● LIVE</span>' if _src != "Yahoo 1分K（延遲）"
                            else '<span class="closed-badge">延遲</span>') if is_open and d["live"]
                           else '<span class="closed-badge">收盤價</span>')
-            live_badge += f'<span style="color:#666;font-size:10px;margin-left:4px">{_src}</span>' if _src else ""
+            live_badge += f'<span style="color:#94a3b8;font-size:11px;margin-left:4px">{_src}</span>' if _src else ""
 
             live_block = (
                 f'<div class="live-in-card">'
@@ -4422,7 +4444,7 @@ def render_stock_cards(picks, prices, show_chart):
                 f'</div>'
             )
         else:
-            live_block = '<div class="live-in-card"><span style="color:#555">等待開盤資料…</span></div>'
+            live_block = '<div class="live-in-card"><span style="color:#94a3b8">等待開盤資料…</span></div>'
 
         # ── Live near-limit-up safety guard (fragment-level, overrides scored acq) ──
         # The main body scoring only runs on user interaction, NOT every 10 seconds.
@@ -4462,20 +4484,20 @@ def render_stock_cards(picks, prices, show_chart):
             _sd_col = "#ef5350" if _sdelta > 0 else "#00c853"
             _sd_arr = "↑" if _sdelta > 0 else "↓"
             _score_delta_html = (
-                f'<div style="font-size:11px;color:#555;margin-top:3px">'
+                f'<div style="font-size:12px;color:#94a3b8;margin-top:3px">'
                 f'信心指數 {sc}/100'
                 f'　<span style="color:{_sd_col};font-weight:700">{_sd_arr}{abs(_sdelta):.0f}</span>'
-                f'　<span style="color:#333">vs 上一時段</span>'
+                f'　<span style="color:#94a3b8">vs 上一時段</span>'
                 f'</div>'
             )
         else:
             _score_delta_html = (
-                f'<div style="font-size:11px;color:#555;margin-top:3px">信心指數 {sc}/100</div>'
+                f'<div style="font-size:12px;color:#94a3b8;margin-top:3px">信心指數 {sc}/100</div>'
             )
 
         _is_new_pick = p.get("is_new", False)
         _new_badge   = (
-            '<span style="background:#1a4a1a;color:#00c853;font-size:10px;'
+            '<span style="background:#1a4a1a;color:#00c853;font-size:11px;'
             'font-weight:700;border:1px solid #00c85366;border-radius:4px;'
             'padding:2px 6px;margin-left:6px">🆕 新進榜</span>'
             if _is_new_pick else ""
@@ -4504,7 +4526,8 @@ def render_stock_cards(picks, prices, show_chart):
             f'<span class="stock-sub">{p["en"]}</span>'
             f'<span style="margin-left:auto;font-size:20px;color:{_scol};line-height:1">{_star}</span>'
             f'</div>'
-            f'{live_block}'
+            + _build_official_alerts(p)
+            + f'{live_block}'
             f'<div class="price-row">'
             f'<span class="arrow">目標</span>'
             f'<span class="price-target">NT${p["target_price"]:.1f}</span>'
@@ -4593,16 +4616,16 @@ def render_stock_cards(picks, prices, show_chart):
                     f'<div class="advice-row">'
                     f'  <span class="advice-label">🛡 止損</span>'
                     f'  <span class="advice-val" style="color:#00c853">NT${_adv["stop_loss"]}'
-                    f'  <span style="font-size:12px;color:#666"> ({_stop_pct}%)</span></span>'
+                    f'  <span style="font-size:12px;color:#94a3b8"> ({_stop_pct}%)</span></span>'
                     f'</div>'
                     f'<div class="advice-row">'
                     f'  <span class="advice-label">🏆 目標</span>'
                     f'  <span class="advice-val" style="color:#ef5350">NT${_adv["target"]}'
-                    f'  <span style="font-size:12px;color:#666"> (+{_adv["target_pct"]}%)</span></span>'
+                    f'  <span style="font-size:12px;color:#94a3b8"> (+{_adv["target_pct"]}%)</span></span>'
                     f'</div>'
 
                     # MA參考
-                    f'<div style="font-size:11px;color:#444;margin-top:6px">'
+                    f'<div style="font-size:12px;color:#94a3b8;margin-top:6px">'
                     f'  均線參考：MA5 {_adv["ma5"]}　MA20 {_adv["ma20"]}'
                     f'</div>'
                     f'</div>',
@@ -4681,7 +4704,7 @@ if today_picks:
             f'<span style="font-size:18px">🏆</span>'
             f'<span style="color:#ffd54f;font-size:14px;font-weight:700">AI 精選・今日最佳進場</span>'
             f'<span style="margin-left:auto;background:#ffd54f22;color:{_conf_color};'
-            f'font-size:11px;border-radius:4px;padding:2px 8px;border:1px solid {_conf_color}">'
+            f'font-size:12px;border-radius:4px;padding:2px 8px;border:1px solid {_conf_color}">'
             f'{_conf_label}</span>'
             f'</div>'
             f'<div style="font-size:20px;font-weight:700;color:#fff;margin-bottom:4px">'
@@ -4690,9 +4713,9 @@ if today_picks:
             f'{_ai_result.get("reasoning","")}</div>'
             f'<div style="font-size:12px;color:#aeea00;margin-bottom:6px">'
             f'📌 {_ai_result.get("entry_note","")}</div>'
-            + (f'<div style="font-size:11px;color:#555;border-top:1px solid #333;padding-top:6px">'
+            + (f'<div style="font-size:12px;color:#94a3b8;border-top:1px solid #333;padding-top:6px">'
                f'👥 {_consensus}</div>' if _consensus else "")
-            + f'<div style="font-size:10px;color:#444;margin-top:4px">'
+            + f'<div style="font-size:11px;color:#94a3b8;margin-top:4px">'
             f'Market Researcher ＋ Earnings Reviewer ＋ Valuation Reviewer ｜ Claude Haiku 4.5</div>'
             f'</div>',
             unsafe_allow_html=True,
@@ -4793,19 +4816,19 @@ with st.expander("🌱 長期潛力股・AI 論點分析（每日更新一次）
                     f'<span style="font-size:16px">🌱</span>'
                     f'<span style="font-size:20px;font-weight:700;color:#fff">{_code} {_name}</span>'
                     f'<span style="margin-left:auto;background:{_mc}22;color:{_mc};'
-                    f'font-size:11px;border-radius:4px;padding:2px 8px;border:1px solid {_mc}">護城河{_moat}</span>'
+                    f'font-size:12px;border-radius:4px;padding:2px 8px;border:1px solid {_mc}">護城河{_moat}</span>'
                     f'<span style="background:{_cc}22;color:{_cc};'
-                    f'font-size:11px;border-radius:4px;padding:2px 8px;border:1px solid {_cc};margin-left:4px">{_cl}</span>'
+                    f'font-size:12px;border-radius:4px;padding:2px 8px;border:1px solid {_cc};margin-left:4px">{_cl}</span>'
                     f'</div>'
                     f'<div style="font-size:13px;color:#e8f5e9;margin-bottom:10px;line-height:1.6">'
                     f'📋 {_lp.get("thesis","")}</div>'
                     f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px">'
                     f'<div>'
-                    f'<div style="font-size:11px;color:#81c784;font-weight:600;margin-bottom:4px">▲ 三大支柱</div>'
+                    f'<div style="font-size:12px;color:#81c784;font-weight:600;margin-bottom:4px">▲ 三大支柱</div>'
                     f'<ul style="margin:0;padding-left:14px;font-size:12px">{_pillars_html}</ul>'
                     f'</div>'
                     f'<div>'
-                    f'<div style="font-size:11px;color:#e57373;font-weight:600;margin-bottom:4px">⚠ 主要風險</div>'
+                    f'<div style="font-size:12px;color:#e57373;font-weight:600;margin-bottom:4px">⚠ 主要風險</div>'
                     f'<ul style="margin:0;padding-left:14px;font-size:12px">{_risks_html}</ul>'
                     f'</div>'
                     f'</div>'
@@ -4855,7 +4878,7 @@ def _horizon_tag(hz: dict) -> str:
     if not hz.get("horizon_label"):
         return ""
     c = _HZ_COLOR.get(hz["horizon"], "#888")
-    return (f'<span style="font-size:10px;color:{c};border:1px solid {c}66;'
+    return (f'<span style="font-size:11px;color:{c};border:1px solid {c}66;'
             f'border-radius:3px;padding:0 5px;margin-right:6px">{hz["horizon_label"]}</span>')
 
 with st.expander("📰 今日早盤新聞", expanded=False):
@@ -4867,7 +4890,7 @@ with st.expander("📰 今日早盤新聞", expanded=False):
             st.markdown(
                 f'<div class="news-line">{_horizon_tag(s)}'
                 f'<b>{s["ticker"].replace(".TW","")} {s["name"]}</b>　{s["headline"]}'
-                f'<div style="font-size:11px;color:#999;margin-top:2px">{s["horizon_note"]}</div></div>',
+                f'<div style="font-size:12px;color:#999;margin-top:2px">{s["horizon_note"]}</div></div>',
                 unsafe_allow_html=True,
             )
         st.divider()

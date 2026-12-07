@@ -268,7 +268,7 @@ def stock_table(rows: pd.DataFrame, hist: dict = None, lenses: dict = None) -> p
     t["本益比"] = [official_pe(c, _ofl) for c in t["code"]]
     if hist is not None:
         prev, prev_rank = hist.get("prev", {}), hist.get("prev_rank", {})
-        t["本輪變化(億)"] = [(n - prev[c]) / 100 if c in prev else None for c, n in zip(t["code"], t["net"])]
+        t["本輪變化(億)"] = [(n - prev[c]) / 100 if c in prev else float("nan") for c, n in zip(t["code"], t["net"])]
         t["排名"] = [_rank_move(prev_rank.get(c), k) for k, c in enumerate(t["code"], 1)]
     t["淨額(億)"] = (t["in"] - t["out"]) / 100
     t["流入(億)"] = t["in"] / 100
@@ -276,10 +276,12 @@ def stock_table(rows: pd.DataFrame, hist: dict = None, lenses: dict = None) -> p
     # 單檔資金上限（資本 30%）可買多少；實際股數以卡片的風險法（依止損距離）為準
     t["單檔上限可買"] = t["price"].apply(lambda p: "—" if not p else fmt_shares(int(DEFAULT_BUDGET // (p * 1.001425))))
     t["股票"] = t["code"] + " " + t["name"]
-    cols = ["股票", "ind", "price", "chg", "淨額(億)", "流入(億)", "流出(億)", "官方提醒", "本益比", "單檔上限可買", "大師鏡頭"]
+    cols = ["股票", "官方提醒", "ind", "price", "chg", "淨額(億)", "流入(億)", "流出(億)", "本益比", "單檔上限可買", "大師鏡頭"]
     if hist is not None:
-        cols = ["排名", "股票", "ind", "price", "chg", "淨額(億)", "本輪變化(億)", "流入(億)", "流出(億)",
-                "官方提醒", "本益比", "單檔上限可買", "大師鏡頭"]
+        cols = ["排名", "股票", "官方提醒", "ind", "price", "chg", "淨額(億)", "本輪變化(億)", "流入(億)", "流出(億)",
+                "本益比", "單檔上限可買", "大師鏡頭"]
+        if t["本輪變化(億)"].isna().all():   # 第一輪還沒有上一輪可比，整欄空白就先不顯示
+            cols.remove("本輪變化(億)")
     return t[cols].rename(
         columns={"ind": "產業", "price": "股價", "chg": "漲跌%"})
 
@@ -333,6 +335,8 @@ def secs_ago(snap) -> str:
 
 
 TABLE_CFG = {
+    "排名": st.column_config.TextColumn(pinned=True),
+    "股票": st.column_config.TextColumn(pinned=True),
     "股價": st.column_config.NumberColumn(format="%.2f"),
     "漲跌%": st.column_config.NumberColumn(format="%+.2f%%"),
     "淨額(億)": st.column_config.NumberColumn(format="%+.2f"),
