@@ -142,7 +142,7 @@ class Collector:
         return ranked[:HOT_N] + ranked[HOT_N:][self.n_sweep % COLD_PARTS::COLD_PARTS]
 
     def fetch(self) -> List[Dict]:
-        out, dead, local_net = [], 0, False
+        out, dead, local_net, slow = [], 0, False, True
         self.net_outage = False
         syms = self.targets()
         for i in range(0, len(syms), BATCH):
@@ -159,7 +159,10 @@ class Collector:
                 except Exception as e:
                     log.warning("batch %d attempt %d failed: %s", i, attempt, e)
                     local_net = _is_local_net_error(e)
+                    slow = slow and "timed out" in str(e).lower()
                     time.sleep(5)
+            if ok:
+                slow = True
             dead = 0 if ok else dead + 1
             if dead >= 2 and local_net:
                 # 本機斷網／DNS 失效（不是證交所封鎖）→ 不要盲睡 15 分鐘，網路一回來就繼續
@@ -170,6 +173,14 @@ class Collector:
                 self.sess.headers["User-Agent"] = "Mozilla/5.0"
                 self.cooldown = 0
                 return out
+            if dead >= 2 and slow:
+                # 全部都是逾時 = 證交所回應慢，不是封鎖：只短暫等待（30→60→120 秒），不要停 15 分鐘
+                self.slow_wait = min(120, self.slow_wait * 2) if getattr(self, "slow_wait", 0) else 30
+                log.error("MIS slow (timeouts) — retrying in %ds", self.slow_wait)
+                time.sleep(self.slow_wait)
+                self.sess = requests.Session()
+                self.sess.headers["User-Agent"] = "Mozilla/5.0"
+                return out
             if dead >= 2:
                 # 連續兩批都失敗 → 多半是被證交所暫時封鎖，整輪放棄並冷卻
                 self.cooldown = min(900, self.cooldown * 2) if self.cooldown else BLOCK_COOLDOWN
@@ -179,6 +190,7 @@ class Collector:
                 self.sess.headers["User-Agent"] = "Mozilla/5.0"
                 return out
         self.cooldown = 0
+        self.slow_wait = 0
         return out
 
     def sweep(self) -> int:
@@ -316,7 +328,7 @@ def main():
         except Exception:
             log.error("sweep error\n%s", traceback.format_exc())
             n = 0
-        if not col.cooldown and not getattr(col, "net_outage", False):   # 被封鎖／斷網造成的空掃不算休市
+        if not col.cooldown and not getattr(col, "slow_wait", 0) and not getattr(col, "net_outage", False):   # 被封鎖／變慢／斷網造成的空掃不算休市
             empty_sweeps = empty_sweeps + 1 if n == 0 else 0
         if args.once:
             log.info("sweep: %d stocks in %.1fs", n, time.time() - t0)

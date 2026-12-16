@@ -6,7 +6,8 @@
 用 yfinance 1 分 K 估算：本分鐘收盤 > 上分鐘 → 流入；< → 流出；相同 → 沿用前一個方向。
 精度比盤中內外盤法粗，但足以看出整天的類股輪動。會覆寫當天資料。
 
-python3 flow_backfill.py [--no-push]
+python3 flow_backfill.py [--no-push] [--from HH:MM]
+  --from：只補這個時間（含）之後的分鐘，之前 collector 收到的精確資料保留不動
 """
 import argparse, json, sys, time, warnings
 from typing import Dict
@@ -35,6 +36,7 @@ def mis_states(universe) -> Dict[str, Dict]:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-push", action="store_true")
+    ap.add_argument("--from", dest="start", default=None, help="只補 HH:MM 之後（含）")
     args = ap.parse_args()
     import yfinance as yf
 
@@ -86,6 +88,9 @@ def main():
                     prev = c
                     if v <= 0 or not sign:
                         continue
+                    hm = ts.tz_convert("Asia/Taipei").strftime("%H:%M")
+                    if args.start and hm < args.start:
+                        continue
                     amt = v * c
                     flows.append((ts.tz_convert("Asia/Taipei").strftime("%H:%M"), code,
                                   amt if sign > 0 else 0.0, amt if sign < 0 else 0.0))
@@ -94,7 +99,10 @@ def main():
         log.info("round %d: %d/%d tickers have bars", rnd, len(done), len(tick))
 
     con = fc.connect()
-    con.execute("DELETE FROM minute_flow WHERE date=?", (date,))
+    if args.start:
+        con.execute("DELETE FROM minute_flow WHERE date=? AND minute>=?", (date, args.start))
+    else:
+        con.execute("DELETE FROM minute_flow WHERE date=?", (date,))
     con.execute("DELETE FROM stock_state WHERE date=?", (date,))
     fc.add_flows(con, date, flows)
     stamp = fc.now_tw().strftime("%H:%M:%S")
